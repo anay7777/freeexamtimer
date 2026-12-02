@@ -20,6 +20,13 @@ const links = [
   { id: 'about', href: '/about', label: t.nav.about },
   { id: 'contact', href: '/contact', label: t.nav.contact },
 ];
+
+const products = [
+  { label: 'Gold Rate', href: 'https://goldratetodayin.com' },
+  { label: 'My Weather', href: 'https://myweathertoday.com' },
+  { label: 'Time Zone Convertor', href: 'https://timezoneprime.com' },
+  { label: 'My IP Address', href: 'https://myipaddresss.com' },
+];
 ---
 
 <nav
@@ -60,6 +67,40 @@ const links = [
         {link.label}
       </a>
     ))}
+
+    <details class="products-dropdown group relative">
+      <summary
+        class="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] [&::-webkit-details-marker]:hidden"
+      >
+        <span>More Products</span>
+        <svg
+          width="12"
+          height="12"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          class="transition-transform group-open:rotate-180"
+          aria-hidden="true"
+        >
+          <path d="m6 9 6 6 6-6"></path>
+        </svg>
+      </summary>
+      <ul class="card absolute left-0 z-[110] mt-2 min-w-[180px] p-1 shadow-lg">
+        {products.map((product) => (
+          <li>
+            <a
+              href={product.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center rounded-[6px] px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
+            >
+              {product.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </details>
   </div>
 
   <div class="flex items-center gap-2">
@@ -95,3 +136,16 @@ const links = [
     )}
   </div>
 </nav>
+
+<script>
+  // Close the products dropdown when clicking outside it or pressing Escape
+  document.addEventListener('click', (e) => {
+    document.querySelectorAll<HTMLDetailsElement>('details.products-dropdown[open]').forEach((el) => {
+      if (!el.contains(e.target as Node)) el.open = false;
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    document.querySelectorAll<HTMLDetailsElement>('details.products-dropdown[open]').forEach((el) => (el.open = false));
+  });
+</script>
