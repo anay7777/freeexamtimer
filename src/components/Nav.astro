@@ -20,17 +20,20 @@ const links = [
   { id: 'about', href: '/about', label: t.nav.about },
   { id: 'contact', href: '/contact', label: t.nav.contact },
 ];
-
-const products = [
-  { label: 'Gold Rate', href: 'https://goldratetodayin.com' },
-  { label: 'My Weather', href: 'https://myweathertoday.com' },
-  { label: 'Time Zone Convertor', href: 'https://timezoneprime.com' },
-  { label: 'My IP Address', href: 'https://myipaddresss.com' },
-];
 ---
 
+<div
+  class="fixed top-0 right-0 left-0 z-[101] flex h-7 items-center justify-start overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:justify-center gap-x-3 border-b border-[var(--border-color)] bg-[var(--bg-elevated)] px-2 text-[10px] font-semibold uppercase tracking-wide whitespace-nowrap text-[var(--text-primary)] sm:gap-x-6 sm:text-[11px]"
+>
+  <span class="text-[var(--text-muted)]">Other products:</span>
+  <a href="https://goldratetodayin.com" target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-80">Gold Rate</a>
+  <a href="https://timezoneprime.com" target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-80">Time Zone Convertor</a>
+  <a href="https://myweathertoday.com" target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-80">My Weather</a>
+  <a href="https://myipaddresss.com" target="_blank" rel="noopener noreferrer" class="transition-opacity hover:opacity-80">IP Address</a>
+</div>
+
 <nav
-  class="fixed top-0 right-0 left-0 z-[100] flex h-14 items-center justify-between border-b border-[var(--border-color)] bg-[var(--bg-primary)] px-4 md:px-6"
+  class="fixed top-7 right-0 left-0 z-[100] flex h-14 items-center justify-between border-b border-[var(--border-color)] bg-[var(--bg-primary)] px-4 md:px-6"
 >
   <a href={translatePath('/')} class="flex items-center gap-2 text-[var(--text-primary)] no-underline">
     <span
@@ -67,40 +70,6 @@ const products = [
         {link.label}
       </a>
     ))}
-
-    <details class="products-dropdown group relative">
-      <summary
-        class="flex cursor-pointer list-none items-center gap-1 rounded-full px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:text-[var(--text-primary)] [&::-webkit-details-marker]:hidden"
-      >
-        <span>More Products</span>
-        <svg
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          class="transition-transform group-open:rotate-180"
-          aria-hidden="true"
-        >
-          <path d="m6 9 6 6 6-6"></path>
-        </svg>
-      </summary>
-      <ul class="card absolute left-0 z-[110] mt-2 min-w-[180px] p-1 shadow-lg">
-        {products.map((product) => (
-          <li>
-            <a
-              href={product.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex items-center rounded-[6px] px-3 py-2 text-sm text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-elevated)] hover:text-[var(--text-primary)]"
-            >
-              {product.label}
-            </a>
-          </li>
-        ))}
-      </ul>
-    </details>
   </div>
 
   <div class="flex items-center gap-2">
@@ -136,16 +105,3 @@ const products = [
     )}
   </div>
 </nav>
-
-<script>
-  // Close the products dropdown when clicking outside it or pressing Escape
-  document.addEventListener('click', (e) => {
-    document.querySelectorAll<HTMLDetailsElement>('details.products-dropdown[open]').forEach((el) => {
-      if (!el.contains(e.target as Node)) el.open = false;
-    });
-  });
-  document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape') return;
-    document.querySelectorAll<HTMLDetailsElement>('details.products-dropdown[open]').forEach((el) => (el.open = false));
-  });
-</script>
